@@ -126,7 +126,10 @@ function toggleRetryOn(condition: string) {
 function updateWindowDays(windowIndex: number, event: Event) {
   const select = event.target as HTMLSelectElement
   const selectedDays = Array.from(select.selectedOptions).map(opt => opt.value)
-  voiceAgent.value.configuration.default_call_window_policy.windows[windowIndex].days = selectedDays
+  const window = voiceAgent.value.configuration.default_call_window_policy.windows[windowIndex]
+  if (window) {
+    window.days = selectedDays
+  }
 }
 
 function addWindow() {
